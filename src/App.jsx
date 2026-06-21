@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { PublicLandingPage, LoginPage, SignUpPage, ForgotPasswordPage, LegalPage, ContactPage, AboutPage } from "./PublicPortal";
 
 // ─────────────────────────────────────────────
 // Constants
@@ -174,6 +175,7 @@ const processingSteps = [
 // ─────────────────────────────────────────────
 function App() {
   const [page, setPage] = useState("Documents");
+  const [appView, setAppView] = useState("landing");
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   // DB connection state
@@ -447,6 +449,15 @@ function App() {
     );
   };
 
+  if (appView === "landing") return <PublicLandingPage setAppView={setAppView} />;
+  if (appView === "login") return <LoginPage setAppView={setAppView} />;
+  if (appView === "signup") return <SignUpPage setAppView={setAppView} />;
+  if (appView === "forgot-password") return <ForgotPasswordPage setAppView={setAppView} />;
+  if (appView === "terms") return <LegalPage type="terms" setAppView={setAppView} />;
+  if (appView === "privacy") return <LegalPage type="privacy" setAppView={setAppView} />;
+  if (appView === "contact") return <ContactPage setAppView={setAppView} />;
+  if (appView === "about") return <AboutPage setAppView={setAppView} />;
+
   return (
     <div className={`app-shell ${sidebarOpen ? "sidebar-expanded" : "sidebar-collapsed"}`}>
       {/* ── Dark navy collapsible sidebar ── */}
@@ -489,6 +500,54 @@ function App() {
               <span>{dbUrl ? (backendOnline ? "Connected" : "Backend Offline") : "Not configured"}</span>
             </div>
           )}
+          
+          {sidebarOpen ? (
+            <button
+              className="sidebar-home-btn"
+              onClick={() => setAppView("landing")}
+              style={{
+                width: "100%",
+                padding: "8px 12px",
+                background: "var(--primary-dim)",
+                border: "1px solid rgba(234, 88, 12, 0.2)",
+                borderRadius: "6px",
+                color: "var(--primary)",
+                fontWeight: "600",
+                fontSize: "12px",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "6px",
+                marginBottom: "8px"
+              }}
+            >
+              <span>🏠</span> Back to Home
+            </button>
+          ) : (
+            <button
+              className="sidebar-home-btn"
+              onClick={() => setAppView("landing")}
+              title="Back to Home"
+              style={{
+                background: "var(--primary-dim)",
+                border: "1px solid rgba(234, 88, 12, 0.2)",
+                borderRadius: "6px",
+                width: "36px",
+                height: "36px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: "pointer",
+                color: "var(--primary)",
+                marginBottom: "8px",
+                marginInline: "auto"
+              }}
+            >
+              🏠
+            </button>
+          )}
+
           <button
             className="sidebar-settings-btn"
             title={!sidebarOpen ? "Settings" : undefined}
